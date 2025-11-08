@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whatsapp</title>
+            <link rel="stylesheet" href="/style.css">
+
+    </head>
+    <body>
+        <div class="container root">
+            <div class="topbar">
+                <div>
+                    <div class="logo">My Chat App</div>
+                    <div class="subtitle">create and view chats</div>
+                </div>
+                <div class="controls">
+                    <a class="btn" href="/chats/new">Create Chat</a>
+                </div>
+            </div>
+
+            <div class="panel">
+                <% if (Array.isArray(chats) && chats.length) { %>
+                    <div class="chat-list">
+                        <% for (let i = 0; i < chats.length; i++) { %>
+                            <% let chat = chats[i]; %>
+                            <div class="chat-row <%= (i % 2 === 1) ? 'right' : '' %>">
+                                <div class="avatar"><%= (chat.from || '').slice(0,2).toUpperCase() %></div>
+                                <div class="bubble">
+                                    <div class="meta">
+                                        <div class="from"><%= chat.from %></div>
+                                        <div class="to">· <%= chat.to %></div>
+                                    </div>
+                                    <p class="msg"><%= chat.msg %></p>
+                                    <div class="time">
+                                        <div class="time-only"><%= chat.created_at ? new Date(chat.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '' %></div>
+                                        <div class="date-only"><%= chat.created_at ? new Date(chat.created_at).toLocaleDateString([], { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' }) : '' %></div>
+                                    </div>
+                                </div>
+                                <div style="margin-top:8px; display:flex; gap:8px;">
+                                    <a class="btn secondary" href="/chats/<%= chat._id %>/edit">Edit</a>
+                                    <form method="POST" action="/chats/<%= chat._id %>/delete" style="display:inline; margin:0;" onsubmit="return confirm('Delete this chat?');">
+                                        <button type="submit" class="btn danger">Delete</button>
+                                    </form>
+                                </div>
+                            </div>
+                        <% } %>
+                    </div>
+                <% } else { %>
+                    <div class="empty">No chats found.</div>
+                <% } %>
+            </div>
+
+        </div>
+    </body>
+    </html>
+

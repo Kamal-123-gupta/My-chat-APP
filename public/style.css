@@ -1,0 +1,53 @@
+.root{ font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background: linear-gradient(180deg,#f4f7fb 0%,#eef3fb 100%); min-height:100vh; color:#172033 }
+
+.container{ max-width:980px; margin:28px auto; padding:20px }
+
+.topbar{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px }
+.logo{ font-weight:700; color:#0b66ff; font-size:20px }
+.subtitle{ color:#6b7280; font-size:13px }
+
+.controls{ display:flex; gap:8px }
+.btn{ display:inline-block; background:#0b66ff; color:#fff; padding:8px 14px; border-radius:8px; text-decoration:none; font-weight:600 }
+.btn.secondary{ background:#eef2ff; color:#0b66ff }
+.btn:hover{ filter:brightness(.95) }
+
+.btn.danger{ background:#ff4d4f; color:#fff }
+.btn.danger:hover{ filter:brightness(.9) }
+
+.panel{ background:#fff; border-radius:12px; box-shadow:0 8px 30px rgba(15,23,42,0.06); padding:18px }
+
+.chat-list{ display:flex; flex-direction:column; gap:12px; max-height:65vh; overflow:auto; padding-right:6px }
+
+.chat-row{ display:flex; gap:12px; align-items:flex-end }
+.chat-row.right{ flex-direction:row-reverse }
+
+.avatar{ width:44px; height:44px; border-radius:50%; background:#e6eefc; display:flex; align-items:center; justify-content:center; color:#0b66ff; font-weight:700 }
+
+.bubble{ max-width:78%; padding:12px 14px; border-radius:14px; background:#f8fafc; box-shadow:0 6px 18px rgba(17,24,39,0.03); border:1px solid rgba(15,23,42,0.03) }
+.chat-row.right .bubble{ background: linear-gradient(90deg,#0b66ff,#0b66ff); color:#fff; border:none }
+.meta{ display:flex; gap:8px; align-items:center; margin-bottom:6px }
+.from{ font-weight:700 }
+.to{ color:#6b7280; font-size:13px }
+.time{ color:#94a3b8; font-size:12px; margin-top:6px }
+
+.time-only{ font-weight:600; color:#334155 }
+.date-only{ font-size:11px; color:#6b7280; margin-top:2px }
+
+.msg{ margin:0; font-size:15px; line-height:1.4 }
+
+/* New chat page */
+.form-wrap{ max-width:720px; margin:28px auto; padding:22px; background:#fff; border-radius:12px }
+.form-row{ display:flex; gap:12px; margin-bottom:12px }
+.form-row input, .form-row textarea{ flex:1; padding:10px 12px; border-radius:8px; border:1px solid #e6eefc; background:#fbfcff }
+.form-row textarea{ min-height:100px; resize:vertical }
+.actions{ display:flex; gap:10px; justify-content:flex-end }
+.cancel, .submit{ padding:10px 14px; border-radius:8px; font-weight:600; text-decoration:none }
+.cancel{ background:#f1f5f9; color:#334155 }
+.submit{ background:#0b66ff; color:#fff; border:none }
+
+/* small screens */
+@media (max-width:640px){
+	.bubble{ max-width:92% }
+	.form-row{ flex-direction:column }
+	.topbar{ flex-direction:column; align-items:flex-start }
+}

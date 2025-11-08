@@ -1,0 +1,10 @@
+# Requirements for running this project
+node >= 16.0.0
+npm >= 8.0.0
+mongodb >= 4.4
+
+# Install dependencies
+# run: npm install
+
+# To seed the database (optional)
+# run: npm run seed
